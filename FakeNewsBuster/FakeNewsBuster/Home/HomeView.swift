@@ -21,7 +21,17 @@ struct HomeView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            FactCheckButton(isEnabled: canCheck) { isEditorFocused = false }
+            FactCheckButton(isEnabled: canCheck) {
+                isEditorFocused = false
+                // TEMPORARY: prints the API result until step 4 adds the view model.
+                Task {
+                    do {
+                        print(try await ClaimsClient().extractClaims(from: text))
+                    } catch {
+                        print("Fact check failed: \(error.localizedDescription)")
+                    }
+                }
+            }
         }
         .background(background)
         .toolbar {

@@ -10,9 +10,9 @@ Get basic functionality working before anything else:
 
 1. **Home:** type or paste, then "Fact check".
 2. **Checking:** progress and Cancel.
-3. **Results:** the claims returned by the API. Show them without verdicts until the backend provides them, marked "Not verified yet".
+3. **Results:** the claims returned by the API, each with its verdict.
 
-Verdicts, sources and the Details sheet follow once the backend supports them.
+Sources follow once the backend supports them.
 
 **Later, not now:** saved history and its sidebar. Do not add the history button, storage or sidebar yet.
 
@@ -47,9 +47,9 @@ These greens are deliberately brighter than the app's sage so results stand out.
 
 | Verdict | SF Symbol | Card fill | Border and chip | Chip text |
 |---|---|---|---|---|
-| Supported | `checkmark` | #CFF7DA | #0A8F3C | White |
-| Mixed evidence | `circle.lefthalf.filled` | #FFF0C2 | #E0A100 | `ink` |
-| Contradicted | `xmark` | #FFDEDB | #D92D20 | White |
+| True | `checkmark` | #CFF7DA | #0A8F3C | White |
+| Partly true | `circle.lefthalf.filled` | #FFF0C2 | #E0A100 | `ink` |
+| False | `xmark` | #FFDEDB | #D92D20 | White |
 | Not enough evidence | `questionmark` | `surface` | Chip #E7E4E9, no border | `ink` |
 | Opinion (not checked) | none | none | none | "Opinion · not checked" in `muted` |
 
@@ -119,7 +119,6 @@ In this order:
 2. Why, in two or three plain sentences, visible without scrolling.
 3. The quoted claim, up to 3 lines, with "Show more".
 4. Sources under "Supports" and "Disputes". Each has publisher, date and a one-line summary, and opens in an in-app Safari view.
-5. "AI-generated. Check the sources."
 
 Open at `.large` for accessibility text sizes. For "Not enough evidence", say what was searched and why it fell short.
 
@@ -131,9 +130,8 @@ Plan: build it as the native list. A slide-out sidebar like the Claude app's is 
 
 ## Data the screens need
 
-The API currently returns `id`, `claim` and `originalSentence`. The design also needs:
+The API currently returns `id`, `claim`, `originalSentence`, `verdict` and `explanation`. The design also needs:
 
-- A verdict and explanation for each claim.
 - Sources: publisher, date, URL, summary, and whether each supports or disputes.
 - A way to show opinion sentences, either returned by the API or derived from the original text.
 
