@@ -16,10 +16,17 @@ struct ClaimEditor: View {
                 .overlay(alignment: .topLeading) { placeholder }
                 .frame(height: 220)
 
-            PasteButton(payloadType: String.self) { strings in
-                text = strings.joined(separator: "\n")
+            HStack {
+                if !text.isEmpty {
+                    Button("Clear", role: .destructive) { text = "" }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                }
+                PasteButton(payloadType: String.self) { strings in
+                    text = strings.joined(separator: "\n")
+                }
+                .buttonBorderShape(.capsule)
             }
-            .buttonBorderShape(.capsule)
 
             if !text.isEmpty { characterCounter }
         }

@@ -4,7 +4,7 @@ struct ClaimsClient {
     var baseURL = APIConfig.baseURL
     var session = URLSession.shared
 
-    func extractClaims(from text: String) async throws -> [Claim] {
+    func extractClaims(from text: String) async throws -> Extraction {
         var request = URLRequest(url: baseURL.appending(path: "claims/extract"))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -18,7 +18,7 @@ struct ClaimsClient {
             throw ClaimsError.api(code: failure.code, message: failure.error)
         }
 
-        return try JSONDecoder().decode(ExtractResponse.self, from: data).claims
+        return try JSONDecoder().decode(Extraction.self, from: data)
     }
 }
 
@@ -36,10 +36,6 @@ enum ClaimsError: LocalizedError {
 
 private struct ExtractRequest: Encodable {
     let text: String
-}
-
-private struct ExtractResponse: Decodable {
-    let claims: [Claim]
 }
 
 private struct ErrorResponse: Decodable {

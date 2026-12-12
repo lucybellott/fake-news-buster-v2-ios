@@ -6,7 +6,7 @@ final class HomeViewModel {
     enum State {
         case idle
         case checking
-        case finished([Claim])
+        case finished(Extraction)
         case failed(String)
     }
 
@@ -34,6 +34,10 @@ final class HomeViewModel {
         if case .failed(let message) = state { message } else { nil }
     }
 
+    var finishedExtraction: Extraction? {
+        if case .finished(let extraction) = state { extraction } else { nil }
+    }
+
     func check() {
         guard canCheck, !isChecking else { return }
         state = .checking
@@ -41,10 +45,9 @@ final class HomeViewModel {
 
         task = Task {
             do {
-                let claims = try await client.extractClaims(from: text)
+                let extraction = try await client.extractClaims(from: text)
                 guard !Task.isCancelled else { return }
-                state = .finished(claims)
-                print(claims) // TEMPORARY: until the Results screen exists.
+                state = .finished(extraction)
             } catch {
                 guard !Task.isCancelled else { return }
                 state = .failed(error.localizedDescription)
@@ -59,6 +62,10 @@ final class HomeViewModel {
     }
 
     func dismissFailure() {
+        state = .idle
+    }
+
+    func dismissResults() {
         state = .idle
     }
 }

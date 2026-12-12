@@ -3,5 +3,6 @@ struct Claim: Codable, Identifiable {
     let claim: String
     let originalSentence: String
     let verdict: Verdict
+    let summary: String
     let explanation: String
 }

@@ -6,6 +6,8 @@ import SwiftUI
             NavigationStack {
                 HomeView()
             }
+            .tint(.accent)
+            .preferredColorScheme(.light)
         }
     }
 }

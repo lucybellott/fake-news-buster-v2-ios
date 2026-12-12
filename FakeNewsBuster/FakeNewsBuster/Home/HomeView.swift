@@ -6,9 +6,10 @@ struct HomeView: View {
 
     var body: some View {
         content
-            .background(background)
-            .tint(.accent)
-            .preferredColorScheme(.light)
+            .background(.sageBackground)
+            .navigationDestination(isPresented: showsResults) {
+                ResultsView(extraction: viewModel.finishedExtraction)
+            }
             .alert("Couldn't check this claim", isPresented: showsFailure) {
                 Button("OK") {}
             } message: {
@@ -56,12 +57,17 @@ struct HomeView: View {
         )
     }
 
-    private var background: some View {
-        LinearGradient(stops: [.init(color: .white, location: 0), .init(color: .sageMist, location: 0.55), .init(color: .white, location: 1)], startPoint: .top, endPoint: .bottom)
-            .ignoresSafeArea()
+    private var showsResults: Binding<Bool> {
+        Binding(
+            get: { viewModel.finishedExtraction != nil },
+            set: { if !$0 { viewModel.dismissResults() } }
+        )
     }
 }
 
 #Preview {
-    HomeView()
+    NavigationStack {
+        HomeView()
+    }
+    .tint(.accent)
 }
