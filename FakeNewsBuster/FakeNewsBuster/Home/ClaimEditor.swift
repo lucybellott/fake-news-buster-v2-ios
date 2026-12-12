@@ -32,7 +32,7 @@ struct ClaimEditor: View {
         }
         .padding(14)
         .background(.white, in: .rect(cornerRadius: 24))
-        .overlay { RoundedRectangle(cornerRadius: 24).stroke(.accent, lineWidth: 1.5) }
+        .overlay { RoundedRectangle(cornerRadius: 24).stroke(.accent, lineWidth: 1) }
     }
 
     @ViewBuilder

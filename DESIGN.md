@@ -97,7 +97,7 @@ Keep each verdict's color, symbol and label on the `Verdict` enum, in one place.
 
 - Header: detective logo (48 pt) with "Fake News Buster" beside it.
 - Headline: "What do you want to check?"
-- Subtitle: "A post, a quote or a whole article. See what holds up, with sources."
+- Subtitle: "A post, a quote or a whole article. See what holds up, and why."
 - Text box placeholder: "Type or paste a claim". Limit 20,000 characters, show the count once there is text.
 - "Fact check" is disabled while the box is empty.
 

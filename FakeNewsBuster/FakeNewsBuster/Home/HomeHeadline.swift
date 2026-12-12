@@ -6,7 +6,7 @@ struct HomeHeadline: View {
             Text("What do you want to check?")
                 .font(.title2.bold())
                 .foregroundStyle(.ink)
-            Text("A post, a quote or a whole article. See what holds up, with sources.")
+            Text("A post, a quote or a whole article. See what holds up, and why.")
                 .font(.subheadline)
                 .foregroundStyle(.muted)
         }
