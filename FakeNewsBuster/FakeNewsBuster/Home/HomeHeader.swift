@@ -9,8 +9,9 @@ struct HomeHeader: View {
                 .frame(width: 48, height: 48)
                 .accessibilityHidden(true)
             Text("Fake News Buster")
-                .font(.headline)
-                .foregroundStyle(.ink)
+                .font(.title2.weight(.heavy))
+                .tracking(-0.5)
+                .foregroundStyle(.buttonSage)
             Spacer()
         }
     }

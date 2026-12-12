@@ -20,7 +20,7 @@ Sources follow once the backend supports them.
 
 1. **Use native SwiftUI first.** Custom components are a pain to update. Tint system controls instead of rebuilding them.
 2. **Only two custom components:** `ClaimCard` and `VerdictChip`. Screens may be split into subviews that use native controls.
-3. **System font (SF Pro) with text styles**, never fixed sizes, so Dynamic Type works.
+3. **System font (SF Pro) with text styles**, never fixed sizes, so Dynamic Type works. The app name on Home uses a heavy weight with slightly tight tracking (`.weight(.heavy)`, `.tracking(-0.5)`) in the dark green.
 4. **Never rely on color alone.** Every verdict has a symbol and a label.
 5. **No overall score or confidence percentage.** Show the evidence and let people judge.
 6. **Never show a source the backend did not return.**
