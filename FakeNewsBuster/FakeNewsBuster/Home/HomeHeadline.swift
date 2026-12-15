@@ -3,10 +3,10 @@ import SwiftUI
 struct HomeHeadline: View {
     var body: some View {
         VStack(spacing: 12) {
-            Text("What do you want to check?")
+            Text("Check it before you share it.")
                 .font(.title2.bold())
                 .foregroundStyle(.ink)
-            Text("A post, a quote or a whole article. See what holds up, and why.")
+            Text("Paste it here and see what holds up, and why.")
                 .font(.subheadline)
                 .foregroundStyle(.muted)
         }

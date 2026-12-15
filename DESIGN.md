@@ -99,8 +99,8 @@ Keep each verdict's color, symbol and label on the `Verdict` enum, in one place.
 
 - Toolbar: the History button in the top left.
 - Header: detective logo (48 pt) with "Fake News Buster" beside it.
-- Headline: "What do you want to check?"
-- Subtitle: "A post, a quote or a whole article. See what holds up, and why."
+- Headline: "Check it before you share it."
+- Subtitle: "Paste it here and see what holds up, and why."
 - Text box placeholder: "Type or paste a claim". Limit 20,000 characters, show the count once there is text.
 - Under the box: Clear (only when there is text) and an icon-only Paste button.
 - "Fact check" is disabled while the box is empty. There is no keyboard "Done" button: dragging the form down or tapping "Fact check" dismisses the keyboard.
