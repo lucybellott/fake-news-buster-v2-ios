@@ -1,20 +1,22 @@
 # Fake News Buster 2.0: iOS design guide
 
-Figma: https://www.figma.com/design/zfaHxV2sSX2ugSCtJxAeb8 (page "App screens")
+Figma: https://www.figma.com/design/zfaHxV2sSX2ugSCtJxAeb8 (page "Screens")
 
 Figma shows how it should look. This file says how to build it. Sample articles, sources and dates in the mockups are made up.
 
 ## Build first
 
-Get basic functionality working before anything else:
+The core flow, all built:
 
 1. **Home:** type or paste, then "Fact check".
 2. **Checking:** progress and Cancel.
-3. **Results:** the claims returned by the API, each with its verdict.
+3. **Results:** the claims returned by the API, each with its verdict and a short summary.
+4. **Details:** tap a card to see why.
+5. **History:** past claims saved on the device.
 
 Sources follow once the backend supports them.
 
-**Later, not now:** saved history and its sidebar. Do not add the history button, storage or sidebar yet.
+**Later, not now:** a slide-out sidebar, which would be custom UI, and history that syncs across devices, which needs accounts and a server database.
 
 ## Rules
 
@@ -47,27 +49,26 @@ These greens are deliberately brighter than the app's sage so results stand out.
 
 | Verdict | SF Symbol | Card fill | Border and chip | Chip text |
 |---|---|---|---|---|
-| True | `checkmark` | #CFF7DA | #0A8F3C | White |
+| True | `checkmark` | #CFF7DA | #087A33 | White |
 | Partly true | `circle.lefthalf.filled` | #FFF0C2 | #E0A100 | `ink` |
 | False | `xmark` | #FFDEDB | #D92D20 | White |
 | Not enough evidence | `questionmark` | `surface` | Chip #E7E4E9, no border | `ink` |
-| Opinion (not checked) | none | none | none | "Opinion · not checked" in `muted` |
 
 ## Components
 
 ### VerdictChip
 
-A `Label` (symbol, number, verdict name) in a capsule. `.caption.weight(.semibold)`, padding 10 horizontal and 5 vertical.
+A `Label` (symbol and verdict name, no number) in a capsule. `.caption.weight(.semibold)`, padding 10 horizontal and 5 vertical.
 
 ### ClaimCard
 
-- Padding 14, spacing 10, corner radius 18, border 1.5 (2.5 in `ink` when selected).
-- Claim in `.title3`, then the chip.
-- The whole card is one button. Minimum height 44.
+- Padding 14, spacing 10, corner radius 18, border 1.5.
+- Claim in `.title3`, then the chip, then the claim's short `summary` in `.subheadline` and `muted` (two lines at most), with a chevron at the trailing edge.
+- The whole card is one button that opens the details sheet. Minimum height 44.
 - Limit the claim to 4 lines, with no limit at accessibility text sizes. No fixed or maximum height.
 
 ```swift
-enum Verdict { case supported, mixed, contradicted, insufficient, opinion }
+enum Verdict { case supported, mixed, contradicted, insufficient }
 
 @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -82,24 +83,27 @@ Keep each verdict's color, symbol and label on the `Verdict` enum, in one place.
 | Design | SwiftUI |
 |---|---|
 | Fact check | `Button` with `.buttonStyle(.glassProminent)`, `.tint(.buttonSage)`, large, full width |
-| Paste | `PasteButton` (system label, leave as is) |
+| Paste | `PasteButton` with `.labelStyle(.iconOnly)` |
+| Clear | `Button(role: .destructive)`, bordered capsule, shown only when there is text |
 | Text box | `TextEditor` with a placeholder overlay, radius 24 |
 | Checking | `ProgressView` |
-| All claims button | `.toolbar` item |
+| History button | `.toolbar` item (`line.3.horizontal`, labeled "History"), pushes the History screen |
 | Details | `.sheet` with `.presentationDetents([.medium, .large])` |
 | Sources | `List` with `Section`s |
-| History (later) | Native `List` with `Section`s and `.searchable`, no custom drawer |
+| History | Native `List` with `Section`s and `.searchable`, no custom drawer. SwiftData stores one `SavedClaim` per claim |
 | Back | The system back button |
 
 ## Screens
 
 ### 1. Home
 
+- Toolbar: the History button in the top left.
 - Header: detective logo (48 pt) with "Fake News Buster" beside it.
 - Headline: "What do you want to check?"
 - Subtitle: "A post, a quote or a whole article. See what holds up, and why."
 - Text box placeholder: "Type or paste a claim". Limit 20,000 characters, show the count once there is text.
-- "Fact check" is disabled while the box is empty.
+- Under the box: Clear (only when there is text) and an icon-only Paste button.
+- "Fact check" is disabled while the box is empty. There is no keyboard "Done" button: dragging the form down or tapping "Fact check" dismisses the keyboard.
 
 ### 2. Checking
 
@@ -107,49 +111,55 @@ Keep each verdict's color, symbol and label on the `Verdict` enum, in one place.
 
 ### 3. Results
 
-- Title "Results", the article's name, then "We checked N statements. Tap a card to see why."
-- Sentences in their original order. Opinions appear as plain text.
-- If there is only one claim, open its details right away.
+- Title "Results", then "We checked N statements."
+- One card per claim, in the order they appear in the text, each with its verdict chip and short summary.
+- If the text had any personal opinion, a small note at the bottom says "Personal opinions aren't fact-checked." Opinions are not listed or counted.
+- An empty result shows "No claims found".
 
 ### 4. Details sheet
 
 In this order:
 
-1. Verdict with symbol and color.
-2. Why, in two or three plain sentences, visible without scrolling.
-3. The quoted claim, up to 3 lines, with "Show more".
-4. Sources under "Supports" and "Disputes". Each has publisher, date and a one-line summary, and opens in an in-app Safari view.
+1. Verdict chip.
+2. The claim as a title.
+3. "Why": the longer `explanation`, two to four plain sentences.
+4. "In your text": the original sentence, italic, up to 3 lines, with "Show more" when it is long.
 
-Open at `.large` for accessibility text sizes. For "Not enough evidence", say what was searched and why it fell short.
+Sources, with publisher, date and a one-line summary, come once the backend supports them.
 
-### 5. History (later, not part of the MVP)
+Open at `.large` for accessibility text sizes.
 
-Saved past checks, grouped by date, each row with the claim and its verdict. Needs on-device storage such as SwiftData.
+### 5. History
 
-Plan: build it as the native list. A slide-out sidebar like the Claude app's is a possible later addition, but it would be custom, since a regular iPhone has no native drawer.
+Opened from the toolbar button on Home. A native pushed screen with a large "History" title and a search field.
+
+- Every claim from a finished check is saved on the device automatically, one row per claim. Opinions and empty results are not saved, and the pasted text is not stored.
+- Rows are grouped under Today, Previous 7 days and Earlier, newest first. A row has the claim, its verdict chip and the time (the date for older items).
+- Tapping a row opens the same details sheet as Results. Swipe a row to delete it.
+- Search filters claims by text. With no history it shows "No history yet".
+
+A slide-out drawer like the Claude app's would be custom UI and is not planned. On an iPhone a native sidebar collapses into a pushed list or a tab bar, so a pushed screen is the native equivalent. Saving to a server needs accounts and a database, which is future work.
 
 ## Data the screens need
 
-The API currently returns `id`, `claim`, `originalSentence`, `verdict` and `explanation`. The design also needs:
+The API returns `id`, `claim`, `originalSentence`, `verdict`, `summary` and `explanation` for each claim, plus `hasOpinions` for the whole text. The design also needs, once the backend supports them:
 
 - Sources: publisher, date, URL, summary, and whether each supports or disputes.
-- A way to show opinion sentences, either returned by the API or derived from the original text.
 
 ## Accessibility
 
-- VoiceOver reads a card as the verdict, then the claim.
+- VoiceOver reads a card as the verdict, the claim, then the summary. The History button is labeled "History".
 - Test the largest Dynamic Type sizes on every screen.
 - Respect Reduce Motion and Reduce Transparency.
 
 ## Not designed yet
 
-- All claims list
-- Errors, offline, and no claims found
-- Filled and disabled states on Home
-- Dark mode
+- Errors and offline states (the app shows a plain alert for now)
+- Dark mode (the app is locked to light)
+- Login and sign-up, for when history moves to a server
 - App icon (the detective may need simplifying at small sizes)
 
 ## Open decisions
 
-- Minimum iOS version (26 or 27). The Figma components come from the iOS 27 kit.
-- The supported green (#0A8F3C) gives about 4.2:1 contrast with white, just under the 4.5:1 target for small text. #087A33 would pass.
+- iOS 26 is the minimum. The Figma components come from the iOS 27 kit.
+- The supported green is #087A33. The earlier #0A8F3C gave about 4.2:1 contrast with white, under the 4.5:1 target for small text.
