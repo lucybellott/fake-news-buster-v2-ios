@@ -1,4 +1,4 @@
-struct Claim: Codable, Identifiable {
+struct Claim: Codable, Identifiable, Equatable {
     let id: String
     let claim: String
     let originalSentence: String

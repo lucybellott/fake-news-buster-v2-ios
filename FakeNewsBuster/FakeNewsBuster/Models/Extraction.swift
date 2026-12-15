@@ -1,6 +1,6 @@
 import Foundation
 
-struct Extraction: Decodable {
+struct Extraction: Decodable, Equatable {
     let claims: [Claim]
     let hasOpinions: Bool
 }

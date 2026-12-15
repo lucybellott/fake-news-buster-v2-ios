@@ -25,6 +25,7 @@ struct ClaimEditor: View {
                 PasteButton(payloadType: String.self) { strings in
                     text = strings.joined(separator: "\n")
                 }
+                .labelStyle(.iconOnly)
                 .buttonBorderShape(.capsule)
             }
 

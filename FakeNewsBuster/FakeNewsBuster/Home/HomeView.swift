@@ -1,12 +1,18 @@
 import SwiftUI
+import SwiftData
 
 struct HomeView: View {
+    @Environment(\.modelContext) private var modelContext
     @State private var viewModel = HomeViewModel()
     @FocusState private var isEditorFocused: Bool
 
     var body: some View {
         content
             .background(.sageBackground)
+            .onChange(of: viewModel.finishedExtraction) { _, extraction in
+                guard let extraction, !extraction.claims.isEmpty else { return }
+                extraction.claims.forEach { modelContext.insert(SavedClaim(claim: $0)) }
+            }
             .navigationDestination(isPresented: showsResults) {
                 ResultsView(extraction: viewModel.finishedExtraction)
             }
@@ -43,9 +49,9 @@ struct HomeView: View {
             }
         }
         .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { isEditorFocused = false }
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink { HistoryView() } label: { Image(systemName: "line.3.horizontal") }
+                    .accessibilityLabel("History")
             }
         }
     }
@@ -70,4 +76,5 @@ struct HomeView: View {
         HomeView()
     }
     .tint(.accent)
+    .modelContainer(for: SavedClaim.self, inMemory: true)
 }

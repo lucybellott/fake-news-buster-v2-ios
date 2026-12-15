@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main struct MyApp: App {
     var body: some Scene {
@@ -9,5 +10,6 @@ import SwiftUI
             .tint(.accent)
             .preferredColorScheme(.light)
         }
+        .modelContainer(for: SavedClaim.self)
     }
 }
