@@ -8,6 +8,21 @@ A native iOS app that helps people check what they read online. Paste in a post,
 
 **Links:** [Figma mockups](https://www.figma.com/design/zfaHxV2sSX2ugSCtJxAeb8) · [Design guide](DESIGN.md) · [Backend API](https://github.com/lucybellott/fake-news-buster-v2-api)
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="200" alt="Home screen with text typed into the claim box"></td>
+    <td align="center"><img src="docs/screenshots/results.png" width="200" alt="Results screen with a False, a False and a True claim card"></td>
+    <td align="center"><img src="docs/screenshots/details.png" width="200" alt="Details sheet explaining why a claim is false"></td>
+    <td align="center"><img src="docs/screenshots/history.png" width="200" alt="History screen listing past claims with their verdicts"></td>
+  </tr>
+  <tr>
+    <td align="center">Paste or type</td>
+    <td align="center">Verdicts</td>
+    <td align="center">Why</td>
+    <td align="center">History</td>
+  </tr>
+</table>
+
 ## Roadmap
 
 - [x] Paste or type text and check it
